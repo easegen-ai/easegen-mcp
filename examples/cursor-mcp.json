@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "easegen": {
+      "url": "https://easegen.ai/api/mcp"
+    }
+  }
+}
