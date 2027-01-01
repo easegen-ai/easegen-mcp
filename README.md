@@ -2,11 +2,11 @@
 
 **[MCP Docs](https://easegen.ai/mcp)** · [AI Models](https://easegen.ai/ai-models) · [AI Tools](https://easegen.ai/ai-tools) · [Viral Trends](https://easegen.ai/viral-trends) · [Pricing](https://easegen.ai/pricing) · [Try EaseGen](https://easegen.ai/)
 
-A free, unauthenticated **Streamable HTTP (JSON-RPC 2.0)** Model Context Protocol server for querying live AI image & video model specifications, estimating exact generation credits, and discovering task-specific AI tools and Viral Trends templates on [EaseGen](https://easegen.ai/).
+A public, unauthenticated **Streamable HTTP (JSON-RPC 2.0)** Model Context Protocol server for querying live AI image & video model specifications, estimating exact generation credits, and discovering task-specific AI tools and Viral Trends templates on [EaseGen](https://easegen.ai/).
 
 **Remote Endpoint:** `https://easegen.ai/api/mcp`
 
-> **No API key required.** All tools and resources are public, read-only, and idempotent. Connect Cursor, Claude Code, VS Code, Windsurf, or Claude Desktop without storing credentials or risking unintended credit spend. Every response includes canonical EaseGen web URLs where new accounts receive **20 watermark-free signup credits**.
+> **No API key required.** All tools and resources are public, read-only, and idempotent. Connect Cursor, Claude Code, VS Code, Windsurf, or Claude Desktop without storing credentials or risking unintended credit spend. Every response includes canonical EaseGen web URLs where EaseGen is **free to try** with **20 watermark-free starter credits on sign-up** (monthly plans and pay-as-you-go credit packs available for ongoing generation).
 
 ---
 
@@ -82,10 +82,10 @@ All tools declare `readOnlyHint: true`, `destructiveHint: false`, and `idempoten
 | :--- | :--- | :--- |
 | `list_models` | List AI image and video models with vendors, release dates, starting credits, resolutions, and canonical URLs. | `category` (`all` \| `image` \| `video`), `vendor` (string), `nativeAudioOnly` (boolean), `query` (string), `limit` (1–100) |
 | `get_model_specs` | Get full public capabilities, aspect ratios, resolutions, durations, reference limits, sample credit matrix, and page URL for a model. | `modelId` *(required)* — ID or display name (e.g. `"nano-banana-2-1"`, `"kling-4-0"`, `"Seedream 5.5"`, `"Wan 3.0"`) |
-| `estimate_credits` | Calculate exact credit cost, approximate USD cost range, and whether the run fits inside the 20 free signup credits. | `modelId` *(required)*, `resolution`, `durationSeconds` (1–60), `nativeAudio` (boolean), `referenceImageCount` (0–30), `referenceVideoDuration` (0–60), `hasReferences` (boolean) |
+| `estimate_credits` | Calculate exact credit cost, approximate USD cost range, and whether the run fits inside the 20 starter trial credits. | `modelId` *(required)*, `resolution`, `durationSeconds` (1–60), `nativeAudio` (boolean), `referenceImageCount` (0–30), `referenceVideoDuration` (0–60), `hasReferences` (boolean) |
 | `list_ai_tools` | List task-focused EaseGen AI tools with descriptions and web URLs. | `mediaType` (`all` \| `image` \| `video`), `query` (string) |
 | `list_viral_trends` | List ready-to-use short-video AI recreation templates with built-in reference motion, prompt, and original sound. | `query` (string) |
-| `get_pricing_and_recommend` | Retrieve one-time credit packs, free signup trial allowance, watermark-free policy, and tailored model/tool recommendations for a goal. | `goal` (string, optional) |
+| `get_pricing_and_recommend` | Retrieve one-time credit packs, free-to-try signup allowance, watermark-free policy, and tailored model/tool recommendations for a goal. | `goal` (string, optional) |
 
 ## Available Resources (3 JSON Snapshots)
 
@@ -95,7 +95,7 @@ Read structured JSON snapshots directly via `resources/read`:
 | :--- | :--- | :--- | :--- |
 | `easegen://models` | `easegen-models` | `application/json` | Complete read-only catalog of EaseGen image and video models with resolutions, durations, and starting credits. |
 | `easegen://tools` | `easegen-tools` | `application/json` | Complete list of task-specific AI tools and Viral Trends templates with canonical URLs. |
-| `easegen://pricing` | `easegen-pricing` | `application/json` | One-time credit packages, free signup credits, watermark-free terms, and minimum generation costs. |
+| `easegen://pricing` | `easegen-pricing` | `application/json` | One-time credit packages, starter trial credits, watermark-free terms, and minimum generation costs. |
 
 ---
 
@@ -174,7 +174,7 @@ curl -s -X POST https://easegen.ai/api/mcp \
 | Request Limit | 64 KB max JSON-RPC POST body; CORS enabled |
 | Supported Protocol Versions | `2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05` |
 | Data Freshness | Live read from active EaseGen model & pricing configuration |
-| Web Trial | 20 watermark-free signup credits on [easegen.ai](https://easegen.ai/) |
+| Web Free Trial | Free to try with 20 watermark-free starter credits on sign-up at [easegen.ai](https://easegen.ai/) (subscriptions & pay-as-you-go credit packs available) |
 
 ---
 
