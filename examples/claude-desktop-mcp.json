@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "easegen": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://easegen.ai/api/mcp"
+      ]
+    }
+  }
+}
